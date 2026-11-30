@@ -319,13 +319,34 @@
 <script src="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.js"></script>
 <script src="js/sub.js"></script>
 <script>
-/* 브랜드 탭 바: 좌우 화살표 스크롤 */
+/* 브랜드 탭 바: 반 화면씩 이동하고 페이지 이동 후 위치 유지 */
 (() => {
   const list = document.getElementById("brand-tab-list");
+  if (!list) return;
+
+  const storageKey = "samyang-brand-tab-scroll";
+  const savedPosition = sessionStorage.getItem(storageKey);
+  if (savedPosition !== null) {
+    list.scrollLeft = Number(savedPosition);
+  }
+
+  const savePosition = () => {
+    sessionStorage.setItem(storageKey, String(list.scrollLeft));
+  };
+
+  list.addEventListener("scroll", savePosition, { passive: true });
+
   document.querySelectorAll(".brand-tab-arrow").forEach((button) => {
     button.addEventListener("click", () => {
-      list.scrollBy({ left: Number(button.dataset.scroll) * 220, behavior: "smooth" });
+      list.scrollBy({
+        left: Number(button.dataset.scroll) * list.clientWidth / 2,
+        behavior: "smooth"
+      });
     });
+  });
+
+  list.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", savePosition);
   });
   /* 브랜드 상세 섹션 fade-in */
   const targets = document.querySelectorAll(".brand-detail-reveal");
