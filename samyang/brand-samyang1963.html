@@ -79,9 +79,8 @@
 .brand-media { padding:100px 0;background:#fff; }
 .brand-media-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:38px; }
 .brand-media-card { display:block;min-width:0; }
-.brand-media-thumb { position:relative;overflow:hidden;border-radius:18px; }
-.brand-media-thumb .brand-practice-image { min-height:200px;border:0;border-radius:18px; }
-.brand-media-play { position:absolute;left:50%;top:50%;display:grid;place-items:center;width:48px;height:48px;transform:translate(-50%,-50%);border-radius:50%;background:#ff6400;color:#fff;font-size:18px; }
+.brand-media-thumb { position:relative;overflow:hidden;border-radius:18px;aspect-ratio:16/9;background:#000; }
+.brand-media-thumb iframe { display:block;width:100%;height:100%;border:0; }
 .brand-media-card h3 { margin-top:14px;font-size:17px;font-weight:650; }
 .brand-media-more { display:table;margin:36px auto 0;padding:11px 28px;border:1px solid var(--orange);border-radius:999px;color:var(--orange);font-size:14px;font-weight:700; }
 .brand-detail-reveal { opacity:1;transform:none; }
@@ -276,18 +275,18 @@
         <p>브랜드와 관련된 영상 및 콘텐츠를 소개하는 영역입니다.</p>
       </div>
       <div class="brand-media-grid">
-        <a class="brand-media-card brand-detail-reveal" href="media.html">
-          <div class="brand-media-thumb"><div class="brand-practice-image">연습용이미지파일</div><span class="brand-media-play">▶</span></div>
-          <h3>영상 제목을 입력하세요.</h3>
-        </a>
-        <a class="brand-media-card brand-detail-reveal" href="media.html">
-          <div class="brand-media-thumb"><div class="brand-practice-image">연습용이미지파일</div><span class="brand-media-play">▶</span></div>
-          <h3>영상 제목을 입력하세요.</h3>
-        </a>
-        <a class="brand-media-card brand-detail-reveal" href="media.html">
-          <div class="brand-media-thumb"><div class="brand-practice-image">연습용이미지파일</div><span class="brand-media-play">▶</span></div>
-          <h3>영상 제목을 입력하세요.</h3>
-        </a>
+        <article class="brand-media-card brand-detail-reveal">
+          <div class="brand-media-thumb"><iframe src="https://www.youtube-nocookie.com/embed/VU5kgJfhzAE" title="삼양1963 브랜드 영상 1" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+          <h3>삼양1963 브랜드 영상 1</h3>
+        </article>
+        <article class="brand-media-card brand-detail-reveal">
+          <div class="brand-media-thumb"><iframe src="https://www.youtube-nocookie.com/embed/xFkZMAHo6ic" title="삼양1963 브랜드 영상 2" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+          <h3>삼양1963 브랜드 영상 2</h3>
+        </article>
+        <article class="brand-media-card brand-detail-reveal">
+          <div class="brand-media-thumb"><iframe src="https://www.youtube-nocookie.com/embed/fJMNcmyKA-g" title="삼양1963 브랜드 영상 3" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+          <h3>삼양1963 브랜드 영상 3</h3>
+        </article>
       </div>
       <a class="brand-media-more" href="media.html">더보기 <span aria-hidden="true">›</span></a>
     </div>
