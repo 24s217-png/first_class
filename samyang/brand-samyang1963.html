@@ -71,9 +71,9 @@
 .brand-feature-package .brand-practice-image { min-height:300px;background:#f4f4f4; }
 .brand-bi { padding:90px 0;background:#ffefe0; }
 .brand-bi-logos { display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:900px;margin:38px auto 70px; }
-.brand-bi-logo { display:grid;place-items:center;min-height:180px;padding:24px;border:1px solid #eadfd6;border-radius:18px;background:#fff; }
+.brand-bi-logo { display:grid;place-items:center;min-height:180px;padding:0;overflow:hidden;border:1px solid #eadfd6;border-radius:18px;background:#fff; }
 .brand-bi-logo .brand-detail-logo { font-size:clamp(42px,6vw,82px); }
-.brand-bi-logo img { display:block;max-width:100%;max-height:120px;object-fit:contain; }
+.brand-bi-logo img { display:block;width:100%;height:100%;min-height:180px;max-height:none;object-fit:cover; }
 .brand-color-title { margin:0 0 22px;text-align:center;font-size:22px; }
 .brand-color-grid { display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden;border-radius:16px; }
 .brand-color { min-height:120px;padding:18px;color:#fff;font-size:14px;font-weight:750; }
@@ -117,7 +117,8 @@
  .brand-feature-package .brand-practice-image { min-height:220px; }
  .brand-bi { padding:58px 0; }
  .brand-bi-logos { gap:12px;margin:28px auto 46px; }
- .brand-bi-logo { min-height:110px;padding:12px; }
+ .brand-bi-logo { min-height:110px;padding:0; }
+ .brand-bi-logo img { min-height:110px; }
  .brand-color-grid { grid-template-columns:repeat(2,1fr); }
  .brand-color { min-height:90px;padding:12px;font-size:12px; }
  .brand-media-grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px; }
