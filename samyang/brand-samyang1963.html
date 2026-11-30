@@ -17,8 +17,9 @@
 .brand-detail-tabs { position:sticky;top:90px;z-index:20;background:#fff;border-bottom:1px solid #eee; }
 .brand-detail-tabs .section-inner { width:min(1400px,calc(100% - var(--gutter) * 2));margin-inline:auto;display:flex;align-items:center;gap:14px;min-height:64px; }
 .brand-tab-arrow { flex:0 0 30px;width:30px;height:30px;border:1px solid #ddd;border-radius:50%;background:#fff;color:var(--text);cursor:pointer; }
-.brand-tab-list { display:flex;align-items:center;justify-content:space-between;gap:28px;min-width:0;flex:1;overflow-x:auto;scrollbar-width:thin; }
-.brand-tab-list a { flex:0 0 auto;padding:22px 2px 18px;color:var(--muted);font-size:15px;font-weight:650;white-space:nowrap;border-bottom:3px solid transparent; }
+.brand-tab-list { display:flex;align-items:center;justify-content:space-between;gap:28px;min-width:0;flex:1;overflow-x:auto;overflow-y:hidden;scrollbar-width:none; }
+.brand-tab-list::-webkit-scrollbar { display:none; }
+.brand-tab-list a { flex:0 0 calc((100% - 84px) / 4);padding:22px 2px 18px;color:var(--muted);font-size:15px;font-weight:650;text-align:center;white-space:nowrap;border-bottom:3px solid transparent; }
 .brand-tab-list a[aria-current="page"],.brand-tab-list a:hover { color:var(--orange);border-color:var(--orange); }
 .brand-detail-hero { padding:clamp(62px,8vw,120px) 0 70px;text-align:center;background:#fff; }
 .brand-detail-logo { color:var(--orange);font-size:clamp(64px,11vw,170px);font-weight:900;line-height:.92;letter-spacing:-.075em; }
