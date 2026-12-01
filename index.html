@@ -38,7 +38,7 @@ p{margin:0}
 .hero h1{margin:47px 0 0;color:var(--purple);font-size:clamp(72px,13.9vw,200px);font-weight:700;line-height:1.1;letter-spacing:-.015em;white-space:nowrap}
 .hero-copy{position:absolute;left:var(--pad);top:368px;font-size:clamp(28px,3.33vw,48px);font-weight:700;line-height:1.45}
 .hero-plaque{position:absolute;right:var(--pad);top:438px;width:320px;height:208px;background:var(--purple);color:var(--black);padding:22px 24px}
-.plaque-words{font-size:39px;line-height:1.1}
+.plaque-words{font-size:39px;line-height:1.1;white-space:nowrap}
 .plaque-foot{position:absolute;left:26px;bottom:24px;font-size:13px;font-weight:700;line-height:1.1}
 .scroll-cue{position:absolute;right:calc(var(--pad) + 6px);top:690px;display:flex;flex-direction:column;align-items:center;font-size:12px;line-height:1.1;color:var(--muted)}
 .scroll-cue span{font-size:40px;color:var(--purple);margin-top:8px}
@@ -49,22 +49,21 @@ p{margin:0}
 .ticker{height:76px;background:var(--purple);color:var(--black);display:flex;align-items:center;justify-content:center;padding:0 24px;font-size:clamp(12px,1.67vw,24px);font-weight:700;white-space:pre;overflow:hidden}
 
 /* ───── ABOUT ───── */
-.about{background:var(--white);color:#000;min-height:666px;position:relative;padding:120px 100px;display:grid;grid-template-columns:392px 1px 1fr;column-gap:0}
+.about{background:var(--white);color:#000;height:666px;overflow:hidden;position:relative;padding:120px 100px 0;display:grid;grid-template-columns:392px 1px 1fr;column-gap:74px}
 .profile{display:flex;flex-direction:column;gap:23px}
-.profile-photo{width:249px;height:302px;margin:0 auto;border-radius:50%;overflow:hidden;background:var(--white)}
+.profile-photo{width:249px;height:302px;margin:0 auto;border-radius:9999px;overflow:hidden;background:var(--white)}
 .profile-photo img{width:100%;height:100%;object-fit:cover}
 .profile-id{text-align:left;height:71px;position:relative}
 .profile-name{font-size:24px;font-weight:600}
 .profile-role{font-size:18px;font-weight:500;position:absolute;top:41px;left:0}
 .email{display:flex;align-items:center;gap:9px;font-size:18px;font-weight:500}
 .email img{width:37px;height:37px;object-fit:contain}
-.about-divider{margin:22px 0 0;background:#9a9a9a;width:1px;height:381px;justify-self:center}
-.about-content{padding:22px 0 0 122px;display:flex;flex-direction:column;gap:80px}
+.about-divider{margin:22px 0 0;background:#aaa;width:1.5px;height:381px;justify-self:start}
+.about-content{padding:22px 0 0 48px;display:flex;flex-direction:column;gap:62px}
 .about-intro{font-size:18px;line-height:1.45;max-width:730px}
 .about-info{display:flex;flex-direction:column;gap:60px}
 .info-block h3{margin:0 0 20px;font-size:24px;font-weight:700;line-height:1.2}
-.info-block p{font-size:18px;line-height:1.0}
-.info-block p+p{margin-top:2px}
+.info-block p{font-size:18px;line-height:22px}
 
 /* ───── PROJECT : SAMYANG ───── */
 .project{background:var(--panel);padding:100px 72px;display:flex;flex-direction:column;align-items:center;gap:21px;overflow:hidden}
@@ -77,17 +76,17 @@ p{margin:0}
 .pill{display:inline-flex;align-items:center;justify-content:center;padding:14px 18px;background:#fff;border:1px solid #fff;border-radius:148px;font-size:20px;font-weight:700;line-height:1.45;white-space:nowrap;transition:transform .2s}
 .pill:hover{transform:translateY(-3px)}
 .pill.samyang{color:#2e204d}
-.pill.spar{color:#691616}
+.pill.wine{color:#691616}
 
 /* ───── COLLAGE ───── */
 .collage{position:relative;height:1413px;background:#000;overflow:hidden}
 .bg-word{position:absolute;left:-132px;top:-403px;font-size:360px;font-weight:700;line-height:.9;letter-spacing:-.03em;color:#222;white-space:nowrap;pointer-events:none;user-select:none}
 .bg-word span{display:block}
 .collage video{position:absolute;object-fit:contain;filter:drop-shadow(20px 25px 20px rgba(0,0,0,.5))}
-.collage .c1{width:1148px;height:620px;left:calc(50% - 604px + 17px);top:-340px;transform:rotate(-12.28deg)}
-.collage .c2{width:1152px;height:620px;left:calc(50% - 576px);top:442px;transform:rotate(20deg)}
-.collage .c3{width:1160px;height:620px;left:calc(50% - 600px + 20px);top:1192px;transform:rotate(-20.47deg)}
-.collage .c4{width:1171px;height:620px;left:calc(50% - 585px - 40px);top:2060px;transform:rotate(21.9deg)}
+.collage .c1{width:1148px;height:620px;left:calc(50% - 547px);top:-334px;transform:rotate(-12.28deg)}
+.collage .c2{width:1152px;height:620px;left:calc(50% - 549px);top:442px;transform:rotate(20deg)}
+.collage .c3{width:1160px;height:620px;left:calc(50% - 528px);top:1182px;transform:rotate(-20.47deg)}
+.collage .c4{width:1171px;height:620px;left:calc(50% - 647px);top:2061px;transform:rotate(21.9deg)}
 
 /* ───── SPA-R ───── */
 .spar{position:relative;height:954px;background:var(--panel);overflow:hidden}
@@ -111,26 +110,26 @@ p{margin:0}
 .tk-title{margin:19px 0 0;width:551px;max-width:100%;font-size:65px;font-weight:400;line-height:1.1;color:#fff}
 .tk-sub{margin:19px 0 8px;max-width:797px;text-align:right;font-size:19px;line-height:1.55;color:#fff}
 .tool-list{max-width:797px;border-top:1px solid #fff}
-.tool-row{display:grid;grid-template-columns:240px 1fr;align-items:center;padding:13px 0;border-bottom:1px solid #fff}
-.tool-row:last-child{border-bottom:0}
+.tool-row{display:grid;grid-template-columns:206px 1fr;align-items:center;padding:27px 0;border-bottom:1px solid #fff}
+.tool-row:last-child{border-bottom:0;padding-bottom:0}
 .tool-row strong{font-size:13px;font-weight:400;line-height:1.1}
 .tool-row span{font-size:17px;line-height:1.55}
-.toolkit-visual{position:relative;flex:0 0 442px;height:555px}
+.toolkit-visual{position:relative;flex:0 0 442px;height:554.84px}
 .toolkit-visual img{position:absolute;object-fit:cover}
 .toolkit-visual .p1{left:-62px;top:0;width:312px;height:555px}
 .toolkit-visual .p2{left:181px;top:62px;width:261px;height:477px}
 
 /* ───── AI ───── */
 .ai{background:var(--gray-bg);color:var(--black);padding:100px 50px}
-.ai-inner{max-width:1312px;margin:0 auto}
+.ai-inner{max-width:1312px;height:436px;margin:0 auto}
 .ai-eyebrow{font-size:13px;font-weight:700;line-height:1.1}
-.ai h2{margin:21px 0 0;font-size:49px;font-weight:700;line-height:1.55}
-.ai-lead{margin-top:8px;font-size:19px;line-height:1.55}
-.ai-grid{margin-top:50px;display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
-.ai-card{border-top:1px solid var(--ai-line);padding-top:28px}
+.ai h2{margin:34px 0 0;font-size:49px;font-weight:700;line-height:1.55}
+.ai-lead{margin-top:20px;font-size:19px;line-height:1.55}
+.ai-grid{margin-top:57px;display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.ai-card{border-top:1px solid var(--ai-line);padding-top:27px}
 .ai-card small{display:block;font-size:12px;font-weight:700;line-height:1.1}
-.ai-card h3{margin:28px 0 0;font-size:25px;font-weight:700;line-height:1.55}
-.ai-card p{margin-top:0;font-size:17px;line-height:1.55;max-width:292px}
+.ai-card h3{margin:27px 0 0;font-size:25px;font-weight:700;line-height:1.55}
+.ai-card p{word-break:break-word;margin-top:21px;font-size:17px;line-height:1.55;max-width:292px}
 
 /* ───── CONTACT ───── */
 .contact{background:var(--deep);padding:100px 50px}
@@ -141,7 +140,9 @@ p{margin:0}
 .ct-mail{position:absolute;left:887px;top:196px;font-size:27px;font-weight:700;line-height:1.1}
 .ct-arrow{position:absolute;left:1239px;top:260px;font-size:54px;line-height:1.1;color:var(--purple)}
 .ct-line{position:absolute;left:3px;right:0;top:391px;height:1px;background:var(--line)}
-.ct-foot{position:absolute;left:3px;right:0;top:423px;display:flex;justify-content:space-between;font-size:11px;line-height:1.1;color:var(--muted)}
+.ct-foot{position:absolute;left:3px;right:0;top:423px;display:flex;font-size:11px;line-height:1.1;color:var(--muted)}
+.ct-foot span:nth-child(2){position:absolute;left:462px;white-space:nowrap}
+.ct-foot span:nth-child(3){position:absolute;left:1158px;white-space:nowrap}
 .ct-foot span:first-child{font-size:12px;color:var(--white)}
 
 /* ───── TABLET ───── */
@@ -153,8 +154,8 @@ p{margin:0}
   .hero-plaque{margin:40px 0 0 auto}
   .scroll-cue{display:none}
   .hero-foot{margin-top:40px}
-  .about{grid-template-columns:300px 1px 1fr;padding:90px 6vw}
-  .about-content{padding-left:60px}
+  .about{grid-template-columns:300px 1px 1fr;column-gap:40px;padding:90px 6vw 0}
+  .about-content{padding-left:20px}
   .renewal-word{font-size:24vw;left:-4%;top:40%}
   .spar{height:auto;min-height:0;padding:60px 5vw 70px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
   .spar-title{position:static;grid-column:1/-1;font-size:20vw;text-align:center;margin-bottom:-10px}
@@ -167,6 +168,7 @@ p{margin:0}
   .contact-inner>*{position:static!important}
   .ct-line{margin:30px 0 4px}
   .ct-foot{flex-wrap:wrap;gap:12px}
+  .ct-foot span{position:static!important}
   .collage{height:1000px}
   .bg-word{font-size:260px;left:-80px;top:-260px}
   .collage .c1{width:820px;height:440px;left:-6%;top:-200px}
@@ -279,8 +281,8 @@ p{margin:0}
     <div class="about-content">
       <p class="about-intro">브랜드의 가치를 시각으로 설계하고, 코드로 구현합니다.<br>기획부터 디자인, 반응형 퍼블리싱까지 웹사이트의 시작과 끝을<br>직접 완성하는 웹 디자이너입니다.</p>
       <div class="about-info">
-        <div class="info-block"><h3>EDUCATION</h3><p>· 2027 . 02　경민IT고등학교 졸업예정</p><p>· 2026.09　하이미디어 AI활용 웹콘텐츠 실무 양성과정</p></div>
-        <div class="info-block"><h3>LICENSE</h3><p>· 2026.07.10　사진기능사</p><p>· 2024.10.18　GTQ(2급)</p></div>
+        <div class="info-block"><h3>EDUCATION</h3><p>· 2027 . 02&nbsp; 경민IT고등학교 졸업예정</p><p>· 2026.09 하이미디어 AI활용 웹콘텐츠 실무 양성과정</p></div>
+        <div class="info-block"><h3>LICENSE</h3><p>· 2026.07.10 사진기능사</p><p>· 2024.10.18 GTQ(2급)</p></div>
       </div>
     </div>
   </section>
@@ -318,7 +320,7 @@ p{margin:0}
     <div class="inner">
       <h2>SPA-R 상세페이지 리뉴얼</h2>
       <p>스파알 상세페이지의 단순 기능 나열식 구성에서 벗어나, 고객이 실제 사용 장면을 떠올리며 구매 필요성을 느끼게 할 방법을 고민했습니다. 스파알 상세페이지의 40dB 저소음과 6헤드 입체 마사지 같은 핵심 장점을 부위별 가이드와 직관적인 비주얼로 풀어내 리뉴얼했습니다.</p>
-      <a class="pill spar" href="spa-r/index.html">SPA-R 바로가기</a>
+      <a class="pill wine" href="spa-r/index.html">SPA-R 바로가기</a>
     </div>
   </div>
 
