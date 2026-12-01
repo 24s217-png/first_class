@@ -22,7 +22,7 @@ p{margin:0}
 :focus-visible{outline:2px solid var(--purple);outline-offset:3px}
 
 /* ───── NAV ───── */
-.site-header{position:sticky;top:0;z-index:50;height:128px;background:var(--black);display:flex;align-items:center;justify-content:space-between;padding:0 85px 0 65px}
+.site-header{position:sticky;top:0;z-index:50;height:128px;background:var(--black);display:flex;align-items:center;justify-content:space-between;padding:0 252px 0 58.667px}
 .site-header::after{content:"";position:absolute;left:var(--pad);right:var(--pad);bottom:0;height:1px;background:var(--line)}
 .logo{font-size:27px;font-weight:700;line-height:1.1}
 .nav{display:flex;gap:35px;font-size:18px;font-weight:600;line-height:1.1}
@@ -137,7 +137,7 @@ p{margin:0}
 .contact{height:848px;background:var(--deep);padding:133px 83px 0}
 .contact-inner{position:relative;max-width:1753px;height:581px;margin:0 auto}
 .ct-eyebrow{position:absolute;left:3px;top:0;font-size:13px;font-weight:700;line-height:1.1;color:var(--purple)}
-.contact h2{position:absolute;left:0;top:50px;margin:0;font-size:clamp(54px,8.06vw,116px);font-weight:400;line-height:1.1;color:var(--purple);white-space:nowrap}
+.contact h2{position:absolute;left:0;top:66.667px;margin:0;font-size:clamp(54px,8.06vw,116px);font-weight:400;line-height:1.1;color:var(--purple);white-space:nowrap}
 .ct-copy{position:absolute;left:1099px;top:165px;font-size:26px;font-weight:700;line-height:1.55;white-space:nowrap}
 .ct-mail{position:absolute;left:1099px;top:261px;font-size:27px;font-weight:700;line-height:1.1}
 .ct-arrow{position:absolute;left:1569px;top:347px;font-size:54px;line-height:1.1;color:var(--purple)}
@@ -149,6 +149,7 @@ p{margin:0}
 
 /* ───── TABLET ───── */
 @media(max-width:1200px){
+  .site-header{height:96px;padding:0 var(--pad) 0 calc(var(--pad) - 20px)}
   .hero{height:auto;padding-bottom:70px}
   .hero-copy,.hero-plaque,.scroll-cue,.hero-foot{position:static}
   .hero h1{margin-top:40px}
@@ -156,8 +157,14 @@ p{margin:0}
   .hero-plaque{margin:40px 0 0 auto}
   .scroll-cue{display:none}
   .hero-foot{margin-top:40px}
-  .about{grid-template-columns:300px 1px 1fr;column-gap:40px;padding:90px 6vw 0}
-  .about-content{padding-left:20px}
+   .about{height:auto;grid-template-columns:300px 1px minmax(0,1fr);column-gap:40px;padding:90px 6vw}
+  .profile{width:auto}
+  .about-divider{margin:0;background:#aaa;width:1.5px;height:381px;justify-self:center}
+  .about-content{margin-left:0;padding-left:20px}
+  .project{height:auto;padding:80px 5vw}
+  .spar-banner{height:auto}
+  .toolkit{height:auto}
+  .contact{height:auto;padding:80px 6vw}
   .renewal-word{font-size:24vw;left:-4%;top:40%}
   .spar{height:auto;min-height:0;padding:60px 5vw 70px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
   .spar-title{position:static;grid-column:1/-1;font-size:20vw;text-align:center;margin-bottom:-10px}
