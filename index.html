@@ -84,12 +84,17 @@ p{margin:0}
 .bg-word span{display:block;width:max-content;min-width:100%;margin-left:0}
 .collage-track{position:absolute;inset:0 0 auto;display:flex;flex-direction:column;animation:collage-fall 34s linear infinite;will-change:transform}
 .collage-loop-group{flex:none;display:flex;flex-direction:column;align-items:center;gap:100px;padding:0 0 100px}
-.collage video{position:relative;display:block;flex:none;width:min(80vw,1150px);height:auto;aspect-ratio:1.85;object-fit:contain;filter:drop-shadow(20px 25px 20px rgba(0,0,0,.5))}
+.collage img{position:relative;display:block;flex:none;width:min(80vw,1150px);height:auto;object-fit:contain;filter:drop-shadow(20px 25px 20px rgba(0,0,0,.5))}
 .collage .c1{transform:rotate(-7deg);margin-left:-8vw}
 .collage .c2{transform:rotate(7deg);margin-left:8vw}
 .collage .c3{transform:rotate(-6deg);margin-left:-7vw}
 .collage .c4{transform:rotate(7deg);margin-left:7vw}
 @keyframes collage-fall{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+@keyframes collage-bounce{0%{translate:0 0}42%{translate:0 -48px}100%{translate:0 0}}
+.collage.is-visible .collage-loop-group:first-child .c1{animation:collage-bounce .85s cubic-bezier(.34,1.56,.64,1) both}
+.collage.is-visible .collage-loop-group:first-child .c2{animation:collage-bounce .85s cubic-bezier(.34,1.56,.64,1) .12s both}
+.collage.is-visible .collage-loop-group:first-child .c3{animation:collage-bounce .85s cubic-bezier(.34,1.56,.64,1) .24s both}
+.collage.is-visible .collage-loop-group:first-child .c4{animation:collage-bounce .85s cubic-bezier(.34,1.56,.64,1) .36s both}
 .collage:hover .collage-track{animation-play-state:paused}
 
 /* ───── SPA-R ───── */
@@ -118,9 +123,9 @@ p{margin:0}
 .tool-row:last-child{border-bottom:0;padding-bottom:0}
 .tool-row strong{font-size:13px;font-weight:400;line-height:1.1}
 .tool-row span{font-size:17px;line-height:1.55}
-.toolkit-visual{position:relative;flex:0 0 442px;height:554.84px}
+.toolkit-visual{position:relative;flex:0 0 442px;height:640px}
 .toolkit-visual img{position:absolute;object-fit:contain;object-position:center;width:100%;height:100%;}
-.toolkit-visual .p1{left:65px;top:0;width:312px;height:555px}
+.toolkit-visual .p1{left:41px;top:0;width:360px;height:640px}
 
 /* ───── AI ───── */
 .ai{background:var(--gray-bg);color:var(--black);padding:100px 50px}
@@ -175,7 +180,7 @@ p{margin:0}
   .collage{height:1000px}
   .bg-word{font-size:26vw;top:-8vw}
   .collage-loop-group{gap:70px;padding-bottom:70px}
-  .collage video{width:86vw}
+  .collage img{width:86vw}
 }
 
 /* ───── MOBILE ───── */
@@ -215,7 +220,7 @@ p{margin:0}
   .collage{height:700px}
   .bg-word{font-size:30vw;top:-5vw}
   .collage-loop-group{gap:42px;padding-bottom:42px}
-  .collage video{width:94vw;aspect-ratio:1.85}
+  .collage img{width:94vw}
   .collage .c1,.collage .c2,.collage .c3,.collage .c4{margin-left:0}
   .spar{grid-template-columns:1fr;padding:50px 18px 60px}
   .spar-title{font-size:25vw}
@@ -228,9 +233,8 @@ p{margin:0}
   .tk-sub{font-size:15px}
   .tool-row{grid-template-columns:1fr;gap:4px;padding:14px 0}
   .tool-row span{font-size:14px}
-  .toolkit-visual{flex-basis:auto;width:300px;height:380px;margin-left:30px}
-  .toolkit-visual .p1{left:-30px;width:214px;height:380px}
-  .toolkit-visual .p2{left:120px;top:42px;width:180px;height:328px}
+  .toolkit-visual{flex-basis:auto;width:300px;height:440px;margin-left:0}
+  .toolkit-visual .p1{left:26px;top:0;width:247px;height:440px}
   .ai{padding:70px 24px}
   .ai h2{font-size:30px}
   .ai-lead{font-size:14px}
@@ -243,7 +247,7 @@ p{margin:0}
   .ct-mail{font-size:20px}
   .ct-arrow{font-size:40px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.collage.is-visible .collage-loop-group:first-child img{animation:none!important}}
 </style>
 </head>
 <body>
@@ -306,16 +310,16 @@ p{margin:0}
     <div class="bg-word" aria-hidden="true"><span>PORTFOLIO</span><span>PORTFOLIO</span><span>PORTFOLIO</span><span>PORTFOLIO</span><span>PORTFOLIO</span><span>PORTFOLIO</span></div>
     <div class="collage-track">
       <div class="collage-loop-group">
-        <video class="c1" src="pt/portfolio_4.mp4" autoplay muted loop playsinline aria-label="삼양식품 메인 화면"></video>
-        <video class="c2" src="pt/portfolio_5.mp4" autoplay muted loop playsinline aria-label="삼양식품 지속가능경영 화면"></video>
-        <video class="c3" src="pt/portfolio_6.mp4" autoplay muted loop playsinline aria-label="삼양식품 삼양1963 화면"></video>
-        <video class="c4" src="pt/portfolio_7.mp4" autoplay muted loop playsinline aria-label="삼양식품 제품 화면"></video>
+        <img class="c1" src="pt/new1.png" alt="삼양식품 메인 화면">
+        <img class="c2" src="pt/new2.png" alt="삼양식품 지속가능경영 화면">
+        <img class="c3" src="pt/new3.png" alt="삼양식품 삼양1963 화면">
+        <img class="c4" src="pt/new4.png" alt="삼양식품 제품 화면">
       </div>
       <div class="collage-loop-group" aria-hidden="true">
-        <video class="c1" src="pt/portfolio_4.mp4" autoplay muted loop playsinline tabindex="-1"></video>
-        <video class="c2" src="pt/portfolio_5.mp4" autoplay muted loop playsinline tabindex="-1"></video>
-        <video class="c3" src="pt/portfolio_6.mp4" autoplay muted loop playsinline tabindex="-1"></video>
-        <video class="c4" src="pt/portfolio_7.mp4" autoplay muted loop playsinline tabindex="-1"></video>
+        <img class="c1" src="pt/new1.png" alt="">
+        <img class="c2" src="pt/new2.png" alt="">
+        <img class="c3" src="pt/new3.png" alt="">
+        <img class="c4" src="pt/new4.png" alt="">
       </div>
     </div>
   </section>
@@ -391,6 +395,21 @@ function setMenu(opened){
 }
 menuButton.addEventListener('click',()=>setMenu(!navigation.classList.contains('open')));
 navigation.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+
+const collageSection=document.querySelector('.collage');
+if(collageSection){
+  if('IntersectionObserver' in window){
+    const collageObserver=new IntersectionObserver(entries=>{
+      if(entries.some(entry=>entry.isIntersecting)){
+        collageSection.classList.add('is-visible');
+        collageObserver.disconnect();
+      }
+    },{threshold:0.18});
+    collageObserver.observe(collageSection);
+  }else{
+    collageSection.classList.add('is-visible');
+  }
+}
 </script>
 </body>
 </html>
