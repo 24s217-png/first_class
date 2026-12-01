@@ -93,14 +93,14 @@ p{margin:0}
 .collage:hover .collage-track{animation-play-state:paused}
 
 /* ───── SPA-R ───── */
-.spar{position:relative;height:954px;background:var(--panel);overflow:hidden}
-.spar-title{position:absolute;left:330px;top:312px;margin:0;font-size:300px;font-weight:700;line-height:1.1;letter-spacing:-.015em;color:#222;white-space:nowrap;user-select:none}
+.spar{--spar-shift:max(0px,calc((100vw - 1440px)/2));position:relative;height:954px;background:var(--panel);overflow:hidden}
+.spar-title{position:absolute;left:calc(330px + var(--spar-shift));top:312px;margin:0;font-size:300px;font-weight:700;line-height:1.1;letter-spacing:-.015em;color:#222;white-space:nowrap;user-select:none}
 .spar-card{position:absolute;background:#000;border:1.4px solid #939393;border-radius:15.5px;padding:20px;box-shadow:30px 30px 38px rgba(0,0,0,.25);overflow:hidden}
 .spar-card img{width:100%;height:100%;object-fit:cover;background:#fff;border-radius:15.5px}
-.spar-card.a{width:746px;height:464px;left:-99px;top:-63px}
-.spar-card.b{width:746px;height:464px;left:865px;top:-63px}
-.spar-card.c{width:467px;height:746px;left:71px;top:501px}
-.spar-card.d{width:467px;height:746px;left:729px;top:522px}
+.spar-card.a{width:746px;height:464px;left:calc(-99px + var(--spar-shift));top:-63px}
+.spar-card.b{width:746px;height:464px;left:calc(865px + var(--spar-shift));top:-63px}
+.spar-card.c{width:467px;height:746px;left:calc(71px + var(--spar-shift));top:501px}
+.spar-card.d{width:467px;height:746px;left:calc(729px + var(--spar-shift));top:522px}
 .spar-card.c img,.spar-card.d img{object-fit:cover}
 .spar-banner{background:var(--wine);padding:46px 72px;display:flex;justify-content:center}
 .spar-banner .inner{width:100%;max-width:1295px;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
