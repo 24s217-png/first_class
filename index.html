@@ -5,125 +5,246 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101012">
 <title>임현진 | Portfolio 2026</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <style>
-:root{--black:#101012;--deep:#0e0e10;--panel:#161616;--white:#f1f0e9;--muted:#a5a3ad;--line:#38363e;--purple:#b49aff;--red:#4d100f}
+:root{
+  --black:#101012; --deep:#0e0e10; --panel:#161616; --white:#f1f0e9; --muted:#a5a3ad;
+  --line:#38363e; --purple:#b49aff; --wine:#4d0f0f; --gray-bg:#f4f4f4; --ai-line:#78659f;
+  --pad:clamp(20px,4.45vw,64px);
+}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:96px}
-body{margin:0;background:var(--deep);color:var(--white);font-family:Pretendard,Arial,sans-serif;word-break:keep-all}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--deep);color:var(--white);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",Arial,sans-serif;word-break:keep-all;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 img,video{display:block;max-width:100%}
-.site-header{height:96px;background:var(--black);position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 4.45%;border-bottom:1px solid var(--line)}
-.logo{font-size:27px;font-weight:800;letter-spacing:-1px}
-.nav{display:flex;align-items:center;gap:35px;font-size:18px;font-weight:600}
-.nav a{transition:color .2s}.nav a:hover{color:var(--purple)}
-.menu-toggle{display:none;background:none;border:0;color:var(--white);font-size:26px}
-.hero{height:820px;min-height:680px;background:var(--black);position:relative;padding:39px 4.45% 35px;overflow:hidden}
-.hero-meta{display:flex;justify-content:space-between;font-size:13px}
-.hero h1{margin:50px 0 0;color:var(--purple);font-size:clamp(90px,13.9vw,200px);line-height:.95;letter-spacing:-.035em;font-weight:800;white-space:nowrap}
-.hero-bottom{display:flex;align-items:flex-end;justify-content:space-between;margin-top:42px}
-.hero-copy{font-size:clamp(27px,3.35vw,48px);line-height:1.45;font-weight:700}
-.hero-plaque{width:320px;min-height:208px;background:var(--purple);color:var(--black);padding:21px 24px;display:flex;flex-direction:column;justify-content:space-between;margin-right:0}
-.plaque-words{font-size:clamp(27px,2.7vw,39px);line-height:1.1;font-weight:400}
-.plaque-foot{font-size:13px;font-weight:800}
-.scroll-cue{position:absolute;right:4.6%;bottom:78px;text-align:center;color:var(--muted);font-size:12px;letter-spacing:.08em}
-.scroll-cue span{display:block;color:var(--purple);font-size:40px;line-height:1.2}
-.hero-foot{position:absolute;left:4.45%;bottom:38px;color:var(--muted);font-size:13px}
-.ticker{height:76px;background:var(--purple);color:var(--black);display:flex;align-items:center;justify-content:center;padding:0 24px;text-align:center;font-size:clamp(12px,1.65vw,24px);font-weight:800;white-space:nowrap;overflow:hidden}
-.about{min-height:666px;background:var(--white);color:#101012;display:grid;grid-template-columns:minmax(300px,392px) 1px minmax(0,1fr);gap:0;padding:120px max(7vw,40px)}
-.profile{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
-.profile-photo{width:249px;height:302px;border-radius:50% / 45%;overflow:hidden;background:#ddd;margin:0 auto}
+p{margin:0}
+:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
+
+/* ───── NAV ───── */
+.site-header{position:sticky;top:0;z-index:50;height:96px;background:var(--black);display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad) 0 calc(var(--pad) - 20px)}
+.site-header::after{content:"";position:absolute;left:var(--pad);right:var(--pad);bottom:0;height:1px;background:var(--line)}
+.logo{font-size:27px;font-weight:700;line-height:1.1}
+.nav{display:flex;gap:35px;font-size:18px;font-weight:600;line-height:1.1}
+.nav a{transition:color .2s}
+.nav a:hover{color:var(--purple)}
+.menu-toggle{display:none;background:none;border:0;color:var(--white);font-size:26px;cursor:pointer}
+
+/* ───── HERO ───── */
+.hero{position:relative;height:820px;background:var(--black);padding:39px var(--pad) 0;overflow:hidden}
+.hero-meta{display:flex;justify-content:space-between;line-height:1.1}
+.hero-meta span:first-child{font-size:14px;font-weight:500}
+.hero-meta span:last-child{font-size:12px}
+.hero h1{margin:47px 0 0;color:var(--purple);font-size:clamp(72px,13.9vw,200px);font-weight:700;line-height:1.1;letter-spacing:-.015em;white-space:nowrap}
+.hero-copy{position:absolute;left:var(--pad);top:368px;font-size:clamp(28px,3.33vw,48px);font-weight:700;line-height:1.45}
+.hero-plaque{position:absolute;right:var(--pad);top:438px;width:320px;height:208px;background:var(--purple);color:var(--black);padding:22px 24px}
+.plaque-words{font-size:39px;line-height:1.1}
+.plaque-foot{position:absolute;left:26px;bottom:24px;font-size:13px;font-weight:700;line-height:1.1}
+.scroll-cue{position:absolute;right:calc(var(--pad) + 6px);top:690px;display:flex;flex-direction:column;align-items:center;font-size:12px;line-height:1.1;color:var(--muted)}
+.scroll-cue span{font-size:40px;color:var(--purple);margin-top:8px}
+.hero-foot{position:absolute;left:var(--pad);top:763px;display:flex;align-items:center;gap:22px;color:var(--muted)}
+.hero-foot span:first-child{font-size:12px;line-height:1.45}
+.hero-foot span:last-child{font-size:14px}
+
+.ticker{height:76px;background:var(--purple);color:var(--black);display:flex;align-items:center;justify-content:center;padding:0 24px;font-size:clamp(12px,1.67vw,24px);font-weight:700;white-space:pre;overflow:hidden}
+
+/* ───── ABOUT ───── */
+.about{background:var(--white);color:#000;min-height:666px;position:relative;padding:120px 100px;display:grid;grid-template-columns:392px 1px 1fr;column-gap:0}
+.profile{display:flex;flex-direction:column;gap:23px}
+.profile-photo{width:249px;height:302px;margin:0 auto;border-radius:50%;overflow:hidden;background:var(--white)}
 .profile-photo img{width:100%;height:100%;object-fit:cover}
-.profile-name{width:100%;font-size:24px;font-weight:700}
-.profile-role{font-size:18px;font-weight:500;margin-top:10px}
-.email{display:flex;align-items:center;gap:12px;font-size:18px;margin-top:12px}
-.email-icon{width:25px;height:25px;object-fit:contain;flex:0 0 25px}
-.about-divider{background:#aaa;width:1px;min-height:380px}
-.about-content{padding-left:8.5%;display:flex;flex-direction:column;justify-content:space-between}
-.about-intro{font-size:18px;line-height:1.45;margin:0}
-.about-info{display:grid;gap:54px}
-.info-block h3{font-size:24px;margin:0 0 20px;font-weight:800}
-.info-block p{font-size:18px;line-height:1.4;margin:6px 0}
-.project-intro{background:var(--panel);padding:95px 5vw 78px;text-align:center;overflow:hidden}
-.laptop-stage{height:615px;max-width:990px;margin:0 auto 20px;position:relative;display:flex;align-items:center;justify-content:center}
-.laptop-stage .renewal-word{position:absolute;left:-5%;bottom:12%;font-size:clamp(110px,20vw,300px);font-weight:800;letter-spacing:-.06em;color:#fff;line-height:.8;z-index:0}
-.laptop-stage img{position:relative;z-index:1;width:min(100%,920px);height:100%;object-fit:contain;filter:drop-shadow(25px 28px 18px #0006)}
-.project-intro h2{font-size:clamp(28px,3.4vw,48px);margin:20px 0;font-weight:800}
-.project-intro p{max-width:1100px;margin:0 auto;font-size:18px;line-height:1.5;color:var(--white)}
-.pill-link{display:inline-flex;align-items:center;justify-content:center;margin-top:38px;padding:14px 20px;background:#fff;color:#2e204d;border:1px solid #fff;border-radius:100px;font-size:20px;font-weight:800;transition:transform .2s}
-.pill-link:hover{transform:translateY(-3px)}
-.visual-collage{height:1413px;position:relative;overflow:hidden;background:#000;padding:40px 5vw}
-.bg-portfolio{position:absolute;inset:-10% -8%;font-size:clamp(130px,25vw,360px);line-height:.9;letter-spacing:-.06em;font-weight:800;color:#222;overflow:hidden;pointer-events:none;word-break:break-all}
-.bg-portfolio span{display:block;white-space:nowrap}
-.collage-item{position:absolute;width:min(80vw,1150px);height:620px;object-fit:contain;filter:drop-shadow(20px 25px 20px #0008)}
-.collage-item.one{top:-255px;left:12%;transform:rotate(-12deg)}
-.collage-item.two{top:220px;left:5%;transform:rotate(17deg)}
-.collage-item.three{top:800px;left:15%;transform:rotate(-20deg)}
-.collage-item.four{top:1150px;left:-5%;transform:rotate(21deg)}
-.spar-section{background:var(--panel);padding:95px 5vw 0;overflow:hidden;position:relative}
-.spar-title{font-size:clamp(110px,21vw,300px);line-height:.9;letter-spacing:-.04em;color:#222;font-weight:800;text-align:center;margin:0 0 -20px}
-.spar-gallery{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:center;position:relative}
-.spar-card{background:#000;border:1px solid #777;border-radius:16px;padding:16px;box-shadow:25px 28px 35px #0006;overflow:hidden}
-.spar-card img,.spar-card video{width:100%;height:auto;object-fit:contain;background:#fff;border-radius:8px}
-.spar-card:nth-child(1){transform:translateY(-65px) rotate(-2deg)}
-.spar-card:nth-child(2){transform:translateY(35px) rotate(1deg)}
-.spar-card:nth-child(3){transform:translateY(-5px) rotate(2deg)}
-.spar-bottom{margin:80px -5vw 0;background:var(--red);text-align:center;padding:30px 6vw 38px}
-.spar-bottom h2{font-size:28px;margin:0 0 12px}
-.spar-bottom p{max-width:1050px;margin:0 auto;font-size:14px;line-height:1.6}
-.spar-bottom .pill-link{font-size:15px;margin-top:20px;padding:10px 17px}
-.toolkit{min-height:650px;background:var(--black);padding:110px 5vw;display:grid;grid-template-columns:1fr minmax(260px,430px);gap:7vw;align-items:center}
-.eyebrow{font-size:12px;color:var(--muted);margin-bottom:16px}
-.toolkit h2{font-size:clamp(38px,5vw,64px);font-weight:400;line-height:1.05;margin:0 0 45px;letter-spacing:-.04em}
-.tool-list{border-top:1px solid #555}
-.tool-row{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:17px 0;border-bottom:1px solid #555;font-size:15px;line-height:1.5}
-.tool-row strong{font-size:13px;color:#c4b1ff}
-.tool-visual{width:100%;max-height:470px;object-fit:contain}
-.ai-section{background:var(--white);color:var(--black);padding:100px 5vw 110px}
-.ai-section .eyebrow{color:#777}
-.ai-section h2{font-size:clamp(28px,3.2vw,42px);margin:0 0 18px}
-.ai-lead{font-size:15px;margin:0 0 55px;color:#555}
-.ai-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.ai-card{border-top:1px solid #b9adc9;padding-top:20px}
-.ai-card small{color:#777;font-size:11px}
-.ai-card h3{font-size:20px;margin:18px 0 10px}
-.ai-card p{font-size:14px;line-height:1.6;margin:0;color:#555}
-.contact{background:var(--black);padding:110px 5vw 55px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:40px}
-.contact h2{font-size:clamp(46px,7vw,82px);line-height:1.05;letter-spacing:-.04em;color:var(--purple);font-weight:500;margin:0}
-.contact-copy{font-size:17px;line-height:1.8}
-.contact-copy a{font-weight:700}
-.contact-copy .arrow{font-size:30px;color:var(--purple);display:block;text-align:right;margin-top:12px}
-.footer-meta{grid-column:1/-1;border-top:1px solid var(--line);padding-top:22px;margin-top:55px;display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
-@media(max-width:900px){
- .site-header{height:76px}.nav{gap:15px;font-size:13px}
- .hero{height:700px;min-height:620px}.hero h1{font-size:13vw;margin-top:80px}
- .hero-bottom{align-items:flex-start;gap:30px;flex-direction:column}.hero-plaque{align-self:flex-end;width:260px;min-height:170px}
- .about{grid-template-columns:260px 1px 1fr;padding:80px 5vw}.profile-photo{width:210px;height:260px}.about-content{padding-left:6%}
- .visual-collage{height:1000px}.collage-item{height:480px}.collage-item.one{top:-160px}.collage-item.two{top:200px}.collage-item.three{top:560px}.collage-item.four{top:780px}
- .spar-gallery{grid-template-columns:repeat(2,1fr)}.spar-card:nth-child(3){display:none}
- .ai-grid{grid-template-columns:repeat(2,1fr);row-gap:35px}
+.profile-id{text-align:left;height:71px;position:relative}
+.profile-name{font-size:24px;font-weight:600}
+.profile-role{font-size:18px;font-weight:500;position:absolute;top:41px;left:0}
+.email{display:flex;align-items:center;gap:9px;font-size:18px;font-weight:500}
+.email img{width:37px;height:37px;object-fit:contain}
+.about-divider{margin:22px 0 0;background:#9a9a9a;width:1px;height:381px;justify-self:center}
+.about-content{padding:22px 0 0 122px;display:flex;flex-direction:column;gap:80px}
+.about-intro{font-size:18px;line-height:1.45;max-width:730px}
+.about-info{display:flex;flex-direction:column;gap:60px}
+.info-block h3{margin:0 0 20px;font-size:24px;font-weight:700;line-height:1.2}
+.info-block p{font-size:18px;line-height:1.0}
+.info-block p+p{margin-top:2px}
+
+/* ───── PROJECT : SAMYANG ───── */
+.project{background:var(--panel);padding:100px 72px;display:flex;flex-direction:column;align-items:center;gap:21px;overflow:hidden}
+.laptop-stage{position:relative;width:min(987px,100%);aspect-ratio:987/614}
+.renewal-word{position:absolute;left:calc(50% - 586px);top:243px;font-size:300px;font-weight:700;line-height:1.1;letter-spacing:-.015em;color:#fff;white-space:nowrap;z-index:0}
+.laptop-stage img{position:absolute;inset:0 3.4% 0 3.3%;width:93.3%;height:100%;object-fit:cover;z-index:1;filter:drop-shadow(29px 29px 18px rgba(0,0,0,.25))}
+.project-text{display:flex;flex-direction:column;align-items:center;gap:40px;text-align:center;width:100%;max-width:1295px}
+.project-text h2{margin:0 0 20px;font-size:48px;font-weight:700;line-height:1}
+.project-text p{font-size:18px;line-height:1.45}
+.pill{display:inline-flex;align-items:center;justify-content:center;padding:14px 18px;background:#fff;border:1px solid #fff;border-radius:148px;font-size:20px;font-weight:700;line-height:1.45;white-space:nowrap;transition:transform .2s}
+.pill:hover{transform:translateY(-3px)}
+.pill.samyang{color:#2e204d}
+.pill.spar{color:#691616}
+
+/* ───── COLLAGE ───── */
+.collage{position:relative;height:1413px;background:#000;overflow:hidden}
+.bg-word{position:absolute;left:-132px;top:-403px;font-size:360px;font-weight:700;line-height:.9;letter-spacing:-.03em;color:#222;white-space:nowrap;pointer-events:none;user-select:none}
+.bg-word span{display:block}
+.collage video{position:absolute;object-fit:contain;filter:drop-shadow(20px 25px 20px rgba(0,0,0,.5))}
+.collage .c1{width:1148px;height:620px;left:calc(50% - 604px + 17px);top:-340px;transform:rotate(-12.28deg)}
+.collage .c2{width:1152px;height:620px;left:calc(50% - 576px);top:442px;transform:rotate(20deg)}
+.collage .c3{width:1160px;height:620px;left:calc(50% - 600px + 20px);top:1192px;transform:rotate(-20.47deg)}
+.collage .c4{width:1171px;height:620px;left:calc(50% - 585px - 40px);top:2060px;transform:rotate(21.9deg)}
+
+/* ───── SPA-R ───── */
+.spar{position:relative;height:954px;background:var(--panel);overflow:hidden}
+.spar-title{position:absolute;left:330px;top:312px;margin:0;font-size:300px;font-weight:700;line-height:1.1;letter-spacing:-.015em;color:#222;white-space:nowrap;user-select:none}
+.spar-card{position:absolute;background:#000;border:1.4px solid #939393;border-radius:15.5px;padding:20px;box-shadow:30px 30px 38px rgba(0,0,0,.25);overflow:hidden}
+.spar-card img{width:100%;height:100%;object-fit:cover;background:#fff;border-radius:15.5px}
+.spar-card.a{width:746px;height:464px;left:-99px;top:-63px}
+.spar-card.b{width:746px;height:464px;left:865px;top:-63px}
+.spar-card.c{width:467px;height:746px;left:71px;top:501px}
+.spar-card.d{width:467px;height:746px;left:729px;top:522px}
+.spar-card.c img,.spar-card.d img{object-fit:cover}
+.spar-banner{background:var(--wine);padding:46px 72px;display:flex;justify-content:center}
+.spar-banner .inner{width:100%;max-width:1295px;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+.spar-banner h2{margin:0;font-size:48px;font-weight:700;line-height:1.45}
+.spar-banner p{font-size:20px;font-weight:700;line-height:1.45}
+
+/* ───── TOOLKIT ───── */
+.toolkit{background:var(--deep);padding:100px 50px;display:flex;align-items:center;justify-content:space-between;gap:40px;overflow:hidden}
+.toolkit-main{width:min(878px,100%);flex:0 1 878px}
+.tk-eyebrow{font-size:13px;font-weight:700;line-height:1.1}
+.tk-title{margin:19px 0 0;width:551px;max-width:100%;font-size:65px;font-weight:400;line-height:1.1;color:#fff}
+.tk-sub{margin:19px 0 8px;max-width:797px;text-align:right;font-size:19px;line-height:1.55;color:#fff}
+.tool-list{max-width:797px;border-top:1px solid #fff}
+.tool-row{display:grid;grid-template-columns:240px 1fr;align-items:center;padding:13px 0;border-bottom:1px solid #fff}
+.tool-row:last-child{border-bottom:0}
+.tool-row strong{font-size:13px;font-weight:400;line-height:1.1}
+.tool-row span{font-size:17px;line-height:1.55}
+.toolkit-visual{position:relative;flex:0 0 442px;height:555px}
+.toolkit-visual img{position:absolute;object-fit:cover}
+.toolkit-visual .p1{left:-62px;top:0;width:312px;height:555px}
+.toolkit-visual .p2{left:181px;top:62px;width:261px;height:477px}
+
+/* ───── AI ───── */
+.ai{background:var(--gray-bg);color:var(--black);padding:100px 50px}
+.ai-inner{max-width:1312px;margin:0 auto}
+.ai-eyebrow{font-size:13px;font-weight:700;line-height:1.1}
+.ai h2{margin:21px 0 0;font-size:49px;font-weight:700;line-height:1.55}
+.ai-lead{margin-top:8px;font-size:19px;line-height:1.55}
+.ai-grid{margin-top:50px;display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.ai-card{border-top:1px solid var(--ai-line);padding-top:28px}
+.ai-card small{display:block;font-size:12px;font-weight:700;line-height:1.1}
+.ai-card h3{margin:28px 0 0;font-size:25px;font-weight:700;line-height:1.55}
+.ai-card p{margin-top:0;font-size:17px;line-height:1.55;max-width:292px}
+
+/* ───── CONTACT ───── */
+.contact{background:var(--deep);padding:100px 50px}
+.contact-inner{position:relative;max-width:1315px;height:436px;margin:0 auto}
+.ct-eyebrow{position:absolute;left:3px;top:0;font-size:13px;font-weight:700;line-height:1.1;color:var(--purple)}
+.contact h2{position:absolute;left:0;top:50px;margin:0;font-size:clamp(54px,8.06vw,116px);font-weight:400;line-height:1.1;color:var(--purple);white-space:nowrap}
+.ct-copy{position:absolute;left:887px;top:124px;font-size:26px;font-weight:700;line-height:1.55;white-space:nowrap}
+.ct-mail{position:absolute;left:887px;top:196px;font-size:27px;font-weight:700;line-height:1.1}
+.ct-arrow{position:absolute;left:1239px;top:260px;font-size:54px;line-height:1.1;color:var(--purple)}
+.ct-line{position:absolute;left:3px;right:0;top:391px;height:1px;background:var(--line)}
+.ct-foot{position:absolute;left:3px;right:0;top:423px;display:flex;justify-content:space-between;font-size:11px;line-height:1.1;color:var(--muted)}
+.ct-foot span:first-child{font-size:12px;color:var(--white)}
+
+/* ───── TABLET ───── */
+@media(max-width:1200px){
+  .hero{height:auto;padding-bottom:70px}
+  .hero-copy,.hero-plaque,.scroll-cue,.hero-foot{position:static}
+  .hero h1{margin-top:40px}
+  .hero-copy{margin-top:32px}
+  .hero-plaque{margin:40px 0 0 auto}
+  .scroll-cue{display:none}
+  .hero-foot{margin-top:40px}
+  .about{grid-template-columns:300px 1px 1fr;padding:90px 6vw}
+  .about-content{padding-left:60px}
+  .renewal-word{font-size:24vw;left:-4%;top:40%}
+  .spar{height:auto;min-height:0;padding:60px 5vw 70px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .spar-title{position:static;grid-column:1/-1;font-size:20vw;text-align:center;margin-bottom:-10px}
+  .spar-card,.spar-card.a,.spar-card.b,.spar-card.c,.spar-card.d{position:static;width:100%;height:auto;aspect-ratio:16/10}
+  .spar-card.c,.spar-card.d{aspect-ratio:10/16}
+  .toolkit{flex-direction:column;align-items:flex-start;padding:80px 6vw}
+  .toolkit-visual{align-self:center;margin-left:62px}
+  .ai-grid{grid-template-columns:1fr 1fr;row-gap:44px}
+  .contact-inner{height:auto;display:grid;gap:20px}
+  .contact-inner>*{position:static!important}
+  .ct-line{margin:30px 0 4px}
+  .ct-foot{flex-wrap:wrap;gap:12px}
+  .collage{height:1000px}
+  .bg-word{font-size:260px;left:-80px;top:-260px}
+  .collage .c1{width:820px;height:440px;left:-6%;top:-200px}
+  .collage .c2{width:820px;height:440px;left:10%;top:260px}
+  .collage .c3{width:820px;height:440px;left:-6%;top:640px}
+  .collage .c4{display:none}
 }
+
+/* ───── MOBILE ───── */
 @media(max-width:620px){
- html{scroll-padding-top:70px}.site-header{height:70px;padding:0 22px}.logo{font-size:22px}
- .menu-toggle{display:block}.nav{display:none;position:absolute;top:70px;left:0;right:0;background:var(--black);padding:25px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}
- .nav.open{display:flex}.hero{height:670px;min-height:0;padding:28px 22px}.hero-meta{font-size:10px}.hero h1{font-size:15vw;margin-top:95px;letter-spacing:-.06em}
- .hero-copy{font-size:29px}.hero-plaque{width:225px;min-height:150px;padding:16px}.plaque-words{font-size:27px}.scroll-cue{right:22px;bottom:62px}.hero-foot{left:22px;bottom:28px;font-size:10px}
- .ticker{height:58px;font-size:11px}
- .about{display:flex;flex-direction:column;padding:65px 24px;gap:35px}.profile{align-items:center}.profile-photo{width:210px;height:250px}.profile-name{text-align:center}.profile-role{text-align:center}.email{font-size:15px}.about-divider{width:100%;height:1px;min-height:1px}
- .about-content{padding:0;gap:45px}.about-intro{font-size:15px}.about-info{gap:30px}.info-block h3{font-size:20px}.info-block p{font-size:15px}
- .project-intro{padding:65px 22px}.laptop-stage{height:300px}.laptop-stage .renewal-word{font-size:23vw;bottom:22%}.project-intro h2{font-size:27px}.project-intro p{font-size:14px}
- .visual-collage{height:650px;padding:20px 0}.bg-portfolio{font-size:29vw}.collage-item{width:100vw;height:300px}.collage-item.one{top:-80px;left:0}.collage-item.two{top:130px;left:-5%}.collage-item.three{top:350px;left:5%}.collage-item.four{top:500px;left:-8%}
- .spar-section{padding:70px 18px 0}.spar-title{font-size:25vw}.spar-gallery{grid-template-columns:1fr;gap:20px}.spar-card{max-width:420px;margin:auto}.spar-card:nth-child(1),.spar-card:nth-child(2),.spar-card:nth-child(3){transform:none}.spar-card:nth-child(3){display:block}.spar-bottom{margin:55px -18px 0;padding:28px 22px}.spar-bottom h2{font-size:22px}.spar-bottom p{font-size:12px}
- .toolkit{padding:75px 24px;grid-template-columns:1fr;gap:35px}.toolkit h2{font-size:44px;margin-bottom:30px}.tool-row{grid-template-columns:110px 1fr;font-size:13px}.tool-visual{max-height:280px}
- .ai-section{padding:75px 24px}.ai-grid{grid-template-columns:1fr 1fr;gap:28px 16px}.ai-card h3{font-size:17px}.ai-card p{font-size:12px}
- .contact{padding:75px 24px 35px;grid-template-columns:1fr;gap:35px}.contact h2{font-size:54px}.contact-copy{font-size:15px}.footer-meta{margin-top:20px;gap:18px;flex-wrap:wrap;font-size:9px}
+  html{scroll-padding-top:70px}
+  .site-header{height:70px;padding:0 22px}
+  .site-header::after{left:22px;right:22px}
+  .logo{font-size:22px}
+  .menu-toggle{display:block}
+  .nav{display:none;position:absolute;top:70px;left:0;right:0;flex-direction:column;gap:18px;padding:25px 22px;background:var(--black);border-bottom:1px solid var(--line)}
+  .nav.open{display:flex}
+  .hero{padding:28px 22px 56px}
+  .hero-meta span:first-child{font-size:11px}
+  .hero-meta span:last-child{font-size:10px}
+  .hero h1{font-size:15vw;margin-top:60px}
+  .hero-copy{font-size:27px}
+  .hero-plaque{width:225px;height:auto;min-height:150px;padding:16px 18px 44px}
+  .plaque-words{font-size:26px}
+  .plaque-foot{left:20px;bottom:16px}
+  .hero-foot{flex-direction:column;align-items:flex-start;gap:6px}
+  .ticker{height:58px;font-size:11px;padding:0 10px}
+  .about{display:flex;flex-direction:column;padding:65px 24px;gap:35px}
+  .profile{align-items:center}
+  .profile-id{text-align:center;height:auto;width:100%}
+  .profile-role{position:static;margin-top:8px}
+  .email{font-size:15px}
+  .about-divider{width:100%;height:1px;margin:0}
+  .about-content{padding:0;gap:40px}
+  .about-intro{font-size:15px}
+  .info-block h3{font-size:20px}
+  .info-block p{font-size:15px}
+  .project{padding:65px 22px}
+  .renewal-word{font-size:23vw}
+  .project-text h2{font-size:27px}
+  .project-text p{font-size:14px}
+  .pill{font-size:16px}
+  .collage{height:700px}
+  .bg-word{font-size:34vw;left:-6vw;top:-14vw}
+  .collage .c1{width:130vw;height:62vw;left:-14vw;top:-14vw}
+  .collage .c2{width:130vw;height:62vw;left:-6vw;top:60vw}
+  .collage .c3{width:130vw;height:62vw;left:-12vw;top:130vw}
+  .spar{grid-template-columns:1fr;padding:50px 18px 60px}
+  .spar-title{font-size:25vw}
+  .spar-card.c,.spar-card.d{aspect-ratio:10/14}
+  .spar-banner{padding:40px 22px}
+  .spar-banner h2{font-size:26px}
+  .spar-banner p{font-size:14px}
+  .toolkit{padding:70px 24px}
+  .tk-title{font-size:44px}
+  .tk-sub{font-size:15px}
+  .tool-row{grid-template-columns:1fr;gap:4px;padding:14px 0}
+  .tool-row span{font-size:14px}
+  .toolkit-visual{flex-basis:auto;width:300px;height:380px;margin-left:30px}
+  .toolkit-visual .p1{left:-30px;width:214px;height:380px}
+  .toolkit-visual .p2{left:120px;top:42px;width:180px;height:328px}
+  .ai{padding:70px 24px}
+  .ai h2{font-size:30px}
+  .ai-lead{font-size:14px}
+  .ai-grid{grid-template-columns:1fr;gap:34px}
+  .ai-card h3{font-size:21px}
+  .ai-card p{font-size:14px}
+  .contact{padding:70px 24px 40px}
+  .contact h2{font-size:15vw}
+  .ct-copy{font-size:20px}
+  .ct-mail{font-size:20px}
+  .ct-arrow{font-size:40px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
+
 <header class="site-header">
   <a class="logo" href="#top">HYEOUNJIN.</a>
   <button class="menu-toggle" aria-label="메뉴 열기" aria-expanded="false">☰</button>
@@ -131,113 +252,134 @@ img,video{display:block;max-width:100%}
     <a href="#about">01 ABOUT</a><a href="#work">02 WORK</a><a href="#toolkit">03 TOOLKIT</a><a href="#ai">04 AI</a><a href="#contact">05 CONTACT</a>
   </nav>
 </header>
+
 <main id="top">
-<section class="hero">
-  <div class="hero-meta"><span>IM HYEOUNJIN / 임현진</span><span>PORTFOLIO — 2026</span></div>
-  <h1>PORTFOLIO</h1>
-  <div class="hero-bottom">
+
+  <section class="hero">
+    <div class="hero-meta"><span>IM HYEOUNJIN / 임현진</span><span>PORTFOLIO — 2026</span></div>
+    <h1>PORTFOLIO</h1>
     <div class="hero-copy">브랜드 사이트를<br>디자인부터 퍼블리싱까지<br>직접 완성하는 디자이너</div>
-    <div class="hero-plaque"><div class="plaque-words">DESIGN IS<br>NOT JUST<br>HOW IT LOOKS.</div><div class="plaque-foot">HOW IT WORKS, TOO.</div></div>
-  </div>
-  <div class="scroll-cue">SCROLL<span>↓</span></div>
-  <div class="hero-foot">그래픽 · 웹 · 퍼블리싱　　GRAPHIC &amp; WEB DESIGNER</div>
-</section>
-<div class="ticker">GRAPHIC DESIGN　 /　 WEB DESIGN　 /　 PUBLISHING　 /　 AI-ASSISTED WORKFLOW</div>
-<section class="about" id="about">
-  <div class="profile">
-    <div class="profile-photo"><img src="pt/portfolio_1.png" alt="임현진 포트폴리오 프로필 이미지"></div>
-    <div class="profile-name">임현진<div class="profile-role">GRAPHIC &amp; WEB DESIGNER</div></div>
-    <a class="email" href="mailto:pluiok043@gmail.com"><img class="email-icon" src="pt/portfolio_2.png" alt="Gmail">pluiok043@gmail.com</a>
-  </div>
-  <div class="about-divider"></div>
-  <div class="about-content">
-    <p class="about-intro">브랜드의 가치를 시각으로 설계하고, 코드로 구현합니다.<br>기획부터 디자인, 반응형 퍼블리싱까지 웹사이트의 시작과 끝을<br>직접 완성하는 웹 디자이너입니다.</p>
-    <div class="about-info">
-      <div class="info-block"><h3>EDUCATION</h3><p>· 2027 . 02　경민IT고등학교 졸업예정</p><p>· 2026.09　하이미디어 AI활용 웹콘텐츠 실무 양성과정</p></div>
-      <div class="info-block"><h3>LICENSE</h3><p>· 2026.07.10　사진기능사</p><p>· 2024.10.18　GTQ(2급)</p></div>
+    <div class="hero-plaque">
+      <div class="plaque-words">DESIGN IS<br>NOT JUST<br>HOW IT LOOKS.</div>
+      <div class="plaque-foot">HOW IT WORKS, TOO.</div>
+    </div>
+    <div class="scroll-cue">SCROLL<span>↓</span></div>
+    <div class="hero-foot"><span>그래픽 · 웹 · 퍼블리싱</span><span>GRAPHIC &amp; WEB DESIGNER</span></div>
+  </section>
+
+  <div class="ticker">GRAPHIC DESIGN   /   WEB DESIGN   /   PUBLISHING   /   AI-ASSISTED WORKFLOW</div>
+
+  <section class="about" id="about">
+    <div class="profile">
+      <div class="profile-photo"><img src="pt/portfolio_1.png" alt="임현진 프로필 사진"></div>
+      <div class="profile-id"><div class="profile-name">임현진</div><div class="profile-role">GRAPHIC &amp; WEB DESIGNER</div></div>
+      <a class="email" href="mailto:pluiok043@gmail.com"><img src="pt/portfolio_2.png" alt="Gmail">pluiok043@gmail.com</a>
+    </div>
+    <div class="about-divider"></div>
+    <div class="about-content">
+      <p class="about-intro">브랜드의 가치를 시각으로 설계하고, 코드로 구현합니다.<br>기획부터 디자인, 반응형 퍼블리싱까지 웹사이트의 시작과 끝을<br>직접 완성하는 웹 디자이너입니다.</p>
+      <div class="about-info">
+        <div class="info-block"><h3>EDUCATION</h3><p>· 2027 . 02　경민IT고등학교 졸업예정</p><p>· 2026.09　하이미디어 AI활용 웹콘텐츠 실무 양성과정</p></div>
+        <div class="info-block"><h3>LICENSE</h3><p>· 2026.07.10　사진기능사</p><p>· 2024.10.18　GTQ(2급)</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="project" id="work">
+    <div class="laptop-stage">
+      <div class="renewal-word" aria-hidden="true">Renewal</div>
+      <img src="pt/portfolio_3.png" alt="삼양식품 웹사이트 리뉴얼 프로젝트 목업">
+    </div>
+    <div class="project-text">
+      <div>
+        <h2>삼양식품 웹사이트 리뉴얼 디자인</h2>
+        <p>삼양푸드 기존 웹사이트의 복잡한 메뉴 구조와 분산된 콘텐츠 속에서 사용자가 원하는 정보를 빠르게 찾게 할 방법을 고민했습니다.<br>삼양푸드 기존 웹사이트의 GNB 구조를 직관적으로 재설계하고, ESG 경영부터 베스트 제품까지 자연스러운 시선 흐름으로 탐색할 수 있도록 리디자인했습니다.</p>
+      </div>
+      <a class="pill samyang" href="samyang/index.html">삼양식품 바로가기</a>
+    </div>
+  </section>
+
+  <section class="collage" aria-label="삼양식품 웹사이트 리뉴얼 화면">
+    <div class="bg-word" aria-hidden="true"><span>PORTFOL</span><span>IOPORTFO</span><span>LIOPORTF</span><span>OLIOPORT</span><span>FOLIOPOR</span><span>TFOLIOPO</span><span>RTFOLIOP</span><span>ORTFOLIO</span></div>
+    <video class="c1" src="pt/portfolio_4.mp4" autoplay muted loop playsinline aria-label="삼양식품 메인 화면"></video>
+    <video class="c2" src="pt/portfolio_5.mp4" autoplay muted loop playsinline aria-label="삼양식품 지속가능경영 화면"></video>
+    <video class="c3" src="pt/portfolio_6.mp4" autoplay muted loop playsinline aria-label="삼양식품 삼양1963 화면"></video>
+    <video class="c4" src="pt/portfolio_7.mp4" autoplay muted loop playsinline aria-label="삼양식품 제품 화면"></video>
+  </section>
+
+  <section class="spar">
+    <h2 class="spar-title">SPA-R</h2>
+    <div class="spar-card a"><img src="pt/portfolio_8.png" alt="SPA-R 상세페이지 시안 1"></div>
+    <div class="spar-card b"><img src="pt/portfolio_9.png" alt="SPA-R 상세페이지 시안 2"></div>
+    <div class="spar-card c"><img src="pt/portfolio_10.png" alt="SPA-R 상세페이지 시안 3"></div>
+    <div class="spar-card d"><img src="pt/portfolio_11.png" alt="SPA-R 상세페이지 시안 4"></div>
+  </section>
+  <div class="spar-banner">
+    <div class="inner">
+      <h2>SPA-R 상세페이지 리뉴얼</h2>
+      <p>스파알 상세페이지의 단순 기능 나열식 구성에서 벗어나, 고객이 실제 사용 장면을 떠올리며 구매 필요성을 느끼게 할 방법을 고민했습니다. 스파알 상세페이지의 40dB 저소음과 6헤드 입체 마사지 같은 핵심 장점을 부위별 가이드와 직관적인 비주얼로 풀어내 리뉴얼했습니다.</p>
+      <a class="pill spar" href="spa-r/index.html">SPA-R 바로가기</a>
     </div>
   </div>
-</section>
-<section class="project-intro" id="work">
-  <div class="laptop-stage"><div class="renewal-word">Renewal</div><img src="pt/portfolio_3.png" alt="삼양식품 웹사이트 리뉴얼 프로젝트 목업"></div>
-  <h2>삼양식품 웹사이트 리뉴얼 디자인</h2>
-  <p>삼양푸드 기존 웹사이트의 복잡한 메뉴 구조와 분산된 콘텐츠 속에서 사용자가 원하는 정보를 빠르게 찾게 할 방법을 고민했습니다.<br>삼양푸드 기존 웹사이트의 GNB 구조를 직관적으로 재설계하고, ESG 경영부터 베스트 제품까지 자연스러운 시선 흐름으로 탐색할 수 있도록 리디자인했습니다.</p>
-  <a class="pill-link" href="samyang/index.html">삼양식품 바로가기</a>
-</section>
-<section class="visual-collage" aria-label="삼양식품 웹사이트 리뉴얼 화면">
-  <div class="bg-portfolio" aria-hidden="true"><span>PORTFOLIO</span><span>IOPORTFOL</span><span>FOLIOPORT</span><span>PORTFOLIO</span></div>
-  <video class="collage-item one" src="pt/portfolio_4.mp4" autoplay muted loop playsinline aria-label="삼양식품 리뉴얼 화면 영상 4"></video>
-  <video class="collage-item two" src="pt/portfolio_5.mp4" autoplay muted loop playsinline aria-label="삼양식품 리뉴얼 화면 영상 5"></video>
-  <video class="collage-item three" src="pt/portfolio_6.mp4" autoplay muted loop playsinline aria-label="삼양식품 리뉴얼 화면 영상 6"></video>
-  <video class="collage-item four" src="pt/portfolio_7.mp4" autoplay muted loop playsinline aria-label="삼양식품 리뉴얼 화면 영상 7"></video>
-</section>
-<section class="spar-section">
-  <h2 class="spar-title">SPA-R</h2>
-  <div class="spar-gallery">
-    <div class="spar-card"><img src="pt/portfolio_8.png" alt="SPA-R 프로젝트 이미지 8"></div>
-    <div class="spar-card"><img src="pt/portfolio_9.png" alt="SPA-R 프로젝트 이미지 9"></div>
-    <div class="spar-card"><img src="pt/portfolio_10.png" alt="SPA-R 프로젝트 이미지 10"></div>
-    <div class="spar-card"><img src="pt/portfolio_11.png" alt="SPA-R 프로젝트 이미지 11"></div>
-    <div class="spar-card"><img src="pt/portfolio_12.png" alt="SPA-R 프로젝트 이미지 12"></div>
-  </div>
-    <div class="spar-card"><img src="pt/portfolio_8.png" alt="SPA-R 프로젝트 이미지 8"></div>
-    <div class="spar-card"><img src="pt/portfolio_9.png" alt="SPA-R 프로젝트 이미지 9"></div>
-    <div class="spar-card"><img src="pt/portfolio_10.png" alt="SPA-R 프로젝트 이미지 10"></div>
-    <div class="spar-card"><img src="pt/portfolio_11.png" alt="SPA-R 프로젝트 이미지 11"></div>
-    <div class="spar-card"><img src="pt/portfolio_12.png" alt="SPA-R 프로젝트 이미지 12"></div>
-  </div>
-  <div class="spar-bottom">
-    <h2>SPA-R 상세페이지 리뉴얼</h2>
-    <p>스파알 브랜드의 핵심 기능과 제품의 특징을 직관적으로 전달할 수 있도록 상세페이지를 리뉴얼했습니다. 제품의 사용 장면과 핵심 포인트를 시각적으로 구성하고, 콘텐츠 흐름에 맞춰 정보가 자연스럽게 이어지도록 디자인했습니다.</p>
-    <a class="pill-link" href="spa-r/index.html">SPA-R 바로가기</a>
-  </div>
-</section>
-<section class="toolkit" id="toolkit">
-  <div>
-    <div class="eyebrow">TOOLS INTO</div>
-    <h2>TOOLS INTO<br>OUTCOMES.</h2>
-    <div class="tool-list">
-      <div class="tool-row"><strong>FIGMA</strong><span>UI/UX 디자인 및 프로토타이핑</span></div>
-      <div class="tool-row"><strong>PHOTOSHOP</strong><span>이미지 보정, 합성 및 그래픽 디자인</span></div>
-      <div class="tool-row"><strong>ILLUSTRATOR</strong><span>벡터 그래픽 및 아이콘 제작</span></div>
-      <div class="tool-row"><strong>HTML / CSS</strong><span>웹 표준을 고려한 구조 설계와 스타일 구현</span></div>
-      <div class="tool-row"><strong>JAVASCRIPT</strong><span>인터랙션 및 사용자 경험 구현</span></div>
+
+  <section class="toolkit" id="toolkit">
+    <div class="toolkit-main">
+      <div class="tk-eyebrow">(03)  TOOLKIT</div>
+      <h2 class="tk-title">TOOLS INTO OUTCOMES.</h2>
+      <p class="tk-sub">무엇을 쓰는지보다, 무엇을 만들 수 있는지.</p>
+      <div class="tool-list">
+        <div class="tool-row"><strong>01 Figma</strong><span>오토레이아웃과 컴포넌트를 활용한 디자인 시스템 구축 및 프로토타이핑</span></div>
+        <div class="tool-row"><strong>02 Photoshop</strong><span>제품 누끼, 톤앤매너 보정 및 상세페이지 이미지 합성</span></div>
+        <div class="tool-row"><strong>03 HTML / CSS / JS</strong><span>시맨틱 마크업 기반의 웹표준 준수 및 반응형 웹사이트 퍼블리싱</span></div>
+        <div class="tool-row"><strong>04 VS Code / GitHub</strong><span>코드 작성 및 편집, 코드 관리 및 깃허브 페이지 배포</span></div>
+      </div>
     </div>
-  </div>
-  <img class="tool-visual" src="pt/portfolio_11.png" alt="디자인 및 퍼블리싱 도구 이미지">
-</section>
-<section class="ai-section" id="ai">
-  <div class="eyebrow">AI-ASSISTED WORKFLOW, HUMAN-CENTERED.</div>
-  <h2>AI는 도구로, 판단은 직접.</h2>
-  <p class="ai-lead">생성형 AI를 활용해 작업 속도를 높이고, 최종 결과물은 직접 검토하고 완성합니다.</p>
-  <div class="ai-grid">
-    <article class="ai-card"><small>01 / RESEARCH</small><h3>리서치</h3><p>ChatGPT, Claude로 자료를 조사하고 아이디어를 정리해 작업 방향을 구체화합니다.</p></article>
-    <article class="ai-card"><small>02 / VISUAL</small><h3>이미지 제작</h3><p>AI 이미지 도구를 활용해 시각 자료의 방향을 탐색하고 디자인에 맞게 다듬습니다.</p></article>
-    <article class="ai-card"><small>03 / PUBLISHING</small><h3>코드 보조</h3><p>AI를 활용해 코드 구조를 검토하고 오류를 찾아 효율적으로 개선합니다.</p></article>
-    <article class="ai-card"><small>04 / FINAL CHECK</small><h3>검토 및 다듬기</h3><p>결과물의 완성도와 사용성을 직접 확인하고 필요한 부분을 수정합니다.</p></article>
-  </div>
-</section>
-<section class="contact" id="contact">
-  <h2>LET’S MAKE<br>IT MATTER.</h2>
-  <div class="contact-copy">더욱 완성된 경험을 만들어갑니다.<br><a href="mailto:pluiok043@gmail.com">pluiok043@gmail.com</a><a class="arrow" href="mailto:pluiok043@gmail.com" aria-label="이메일 보내기">↗</a></div>
-  <div class="footer-meta"><span>IM HYEOUNJIN / PORTFOLIO 2026</span><span>GRAPHIC · WEB · PUBLISHING</span><span>THANK YOU FOR WATCHING.</span></div>
-</section>
+    <!-- 휴대폰 목업 이미지 2장: 파일명은 실제 repo에 맞게 교체하세요 -->
+    <div class="toolkit-visual">
+      <img class="p2" src="pt/portfolio_13.png" alt="">
+      <img class="p1" src="pt/portfolio_12.png" alt="디자인 및 퍼블리싱 도구 아이콘이 있는 휴대폰 목업">
+    </div>
+  </section>
+
+  <section class="ai" id="ai">
+    <div class="ai-inner">
+      <div class="ai-eyebrow">(04)  AI-ASSISTED, HUMAN-DECIDED.</div>
+      <h2>AI는 도구로. 판단은 직접.</h2>
+      <p class="ai-lead">생성한 결과를 그대로 쓰지 않고, 목적과 맥락에 맞게 직접 분석·수정합니다.</p>
+      <div class="ai-grid">
+        <article class="ai-card"><small>01 / RESEARCH</small><h3>리서치</h3><p>ChatGPT, Claude를 활용해 레퍼런스 트렌드를 분석하고 타깃 페르소나 정리</p></article>
+        <article class="ai-card"><small>02 / COPYWRITING</small><h3>카피라이팅</h3><p>상세페이지 및 배너 카피 초안을 생성한 뒤, 브랜드 톤앤매너에 맞춰 직접 다듬어 적용</p></article>
+        <article class="ai-card"><small>03 / IMAGE MAKING</small><h3>이미지 제작</h3><p>Figma AI 및 이미지 생성 툴로 시안용 소스를 제작·확장하고, 포토샵으로 디테일 보정 마무리</p></article>
+        <article class="ai-card"><small>04 / DEBUGGING</small><h3>코딩 및 디버깅</h3><p>기능 구현 및 오류 해결 시 AI의 가이드를 참고하되, 전체 구조에 맞게 코드를 직접 분석·수정하여 적용</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="contact-inner">
+      <div class="ct-eyebrow">(05)  CONTACT</div>
+      <h2>LET’S MAKE<br>IT MATTER.</h2>
+      <p class="ct-copy">다음 화면을 함께 만들어요.</p>
+      <a class="ct-mail" href="mailto:pluiok043@gmail.com">pluiok043@gmail.com</a>
+      <a class="ct-arrow" href="mailto:pluiok043@gmail.com" aria-label="이메일 보내기">↗</a>
+      <div class="ct-line"></div>
+      <div class="ct-foot"><span>IM HYEOUNJIN / 임현진</span><span>GRAPHIC DESIGN · WEB DESIGN · PUBLISHING</span><span>© 2026 IM HYEOUNJIN</span></div>
+    </div>
+  </section>
+
 </main>
+
 <script>
 const menuButton=document.querySelector('.menu-toggle');
 const navigation=document.querySelector('.nav');
-menuButton.addEventListener('click',()=>{
-  const opened=navigation.classList.toggle('open');
+function setMenu(opened){
+  navigation.classList.toggle('open',opened);
   menuButton.setAttribute('aria-expanded',String(opened));
   menuButton.setAttribute('aria-label',opened?'메뉴 닫기':'메뉴 열기');
   menuButton.textContent=opened?'×':'☰';
-});
-navigation.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
-  navigation.classList.remove('open');
-  menuButton.setAttribute('aria-expanded','false');
-  menuButton.setAttribute('aria-label','메뉴 열기');
-  menuButton.textContent='☰';
-}));
+}
+menuButton.addEventListener('click',()=>setMenu(!navigation.classList.contains('open')));
+navigation.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
 </script>
 </body>
 </html>
