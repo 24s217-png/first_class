@@ -82,7 +82,7 @@ p{margin:0}
 .collage{position:relative;height:1413px;background:#000;overflow:hidden;isolation:isolate}
 .bg-word{position:absolute;inset:-120px 0 auto;width:100%;font-size:clamp(190px,27vw,360px);font-weight:700;line-height:.9;letter-spacing:-.03em;color:#222;white-space:nowrap;pointer-events:none;user-select:none;z-index:-1}
 .bg-word span{display:block;width:max-content;min-width:100%;margin-left:0}
-.collage-track{position:absolute;inset:0 0 auto;display:flex;flex-direction:column;animation:collage-fall 34s linear infinite;will-change:transform}
+.collage-track{position:absolute;inset:0 0 auto;display:flex;flex-direction:column;animation:collage-fall 12s linear infinite;will-change:transform}
 .collage-loop-group{flex:none;display:flex;flex-direction:column;align-items:center;gap:100px;padding:0 0 100px}
 .collage img{position:relative;display:block;flex:none;width:min(80vw,1150px);height:auto;object-fit:contain;filter:drop-shadow(20px 25px 20px rgba(0,0,0,.5))}
 .collage .c1{transform:rotate(-7deg);margin-left:-8vw}
@@ -90,12 +90,6 @@ p{margin:0}
 .collage .c3{transform:rotate(-6deg);margin-left:-7vw}
 .collage .c4{transform:rotate(7deg);margin-left:7vw}
 @keyframes collage-fall{from{transform:translateY(-50%)}to{transform:translateY(0)}}
-@keyframes collage-bounce{0%{translate:0 0}42%{translate:0 -48px}100%{translate:0 0}}
-.collage.is-visible .collage-loop-group:first-child .c1{animation:collage-bounce .85s cubic-bezier(.34,1.56,.64,1) both}
-.collage.is-visible .collage-loop-group:first-child .c2{animation:collage-bounce .85s cubic-bezier(.34,1.56,.64,1) .12s both}
-.collage.is-visible .collage-loop-group:first-child .c3{animation:collage-bounce .85s cubic-bezier(.34,1.56,.64,1) .24s both}
-.collage.is-visible .collage-loop-group:first-child .c4{animation:collage-bounce .85s cubic-bezier(.34,1.56,.64,1) .36s both}
-.collage:hover .collage-track{animation-play-state:paused}
 
 /* ───── SPA-R ───── */
 .spar{--spar-shift:max(0px,calc((100vw - 1440px)/2));position:relative;height:954px;background:var(--panel);overflow:hidden}
