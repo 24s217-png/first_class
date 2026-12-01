@@ -79,14 +79,18 @@ p{margin:0}
 .pill.wine{color:#691616}
 
 /* ───── COLLAGE ───── */
-.collage{position:relative;height:1413px;background:#000;overflow:hidden}
-.bg-word{position:absolute;left:-132px;top:-403px;font-size:360px;font-weight:700;line-height:.9;letter-spacing:-.03em;color:#222;white-space:nowrap;pointer-events:none;user-select:none}
-.bg-word span{display:block}
-.collage video{position:absolute;object-fit:contain;filter:drop-shadow(20px 25px 20px rgba(0,0,0,.5))}
-.collage .c1{width:1148px;height:620px;left:calc(50% - 547px);top:-334px;transform:rotate(-12.28deg)}
-.collage .c2{width:1152px;height:620px;left:calc(50% - 549px);top:442px;transform:rotate(20deg)}
-.collage .c3{width:1160px;height:620px;left:calc(50% - 528px);top:1182px;transform:rotate(-20.47deg)}
-.collage .c4{width:1171px;height:620px;left:calc(50% - 647px);top:2061px;transform:rotate(21.9deg)}
+.collage{position:relative;height:1413px;background:#000;overflow:hidden;isolation:isolate}
+.bg-word{position:absolute;inset:-120px 0 auto;width:100%;font-size:clamp(190px,27vw,360px);font-weight:700;line-height:.9;letter-spacing:-.03em;color:#222;white-space:nowrap;pointer-events:none;user-select:none;z-index:-1}
+.bg-word span{display:block;width:max-content;min-width:100%;margin-left:0}
+.collage-track{position:absolute;inset:0 0 auto;display:flex;flex-direction:column;animation:collage-fall 34s linear infinite;will-change:transform}
+.collage-loop-group{flex:none;display:flex;flex-direction:column;align-items:center;gap:100px;padding:0 0 100px}
+.collage video{position:relative;display:block;flex:none;width:min(80vw,1150px);height:auto;aspect-ratio:1.85;object-fit:contain;filter:drop-shadow(20px 25px 20px rgba(0,0,0,.5))}
+.collage .c1{transform:rotate(-7deg);margin-left:-8vw}
+.collage .c2{transform:rotate(7deg);margin-left:8vw}
+.collage .c3{transform:rotate(-6deg);margin-left:-7vw}
+.collage .c4{transform:rotate(7deg);margin-left:7vw}
+@keyframes collage-fall{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+.collage:hover .collage-track{animation-play-state:paused}
 
 /* ───── SPA-R ───── */
 .spar{position:relative;height:954px;background:var(--panel);overflow:hidden}
@@ -170,11 +174,9 @@ p{margin:0}
   .ct-foot{flex-wrap:wrap;gap:12px}
   .ct-foot span{position:static!important}
   .collage{height:1000px}
-  .bg-word{font-size:260px;left:-80px;top:-260px}
-  .collage .c1{width:820px;height:440px;left:-6%;top:-200px}
-  .collage .c2{width:820px;height:440px;left:10%;top:260px}
-  .collage .c3{width:820px;height:440px;left:-6%;top:640px}
-  .collage .c4{display:none}
+  .bg-word{font-size:26vw;top:-8vw}
+  .collage-loop-group{gap:70px;padding-bottom:70px}
+  .collage video{width:86vw}
 }
 
 /* ───── MOBILE ───── */
@@ -212,10 +214,10 @@ p{margin:0}
   .project-text p{font-size:14px}
   .pill{font-size:16px}
   .collage{height:700px}
-  .bg-word{font-size:34vw;left:-6vw;top:-14vw}
-  .collage .c1{width:130vw;height:62vw;left:-14vw;top:-14vw}
-  .collage .c2{width:130vw;height:62vw;left:-6vw;top:60vw}
-  .collage .c3{width:130vw;height:62vw;left:-12vw;top:130vw}
+  .bg-word{font-size:30vw;top:-5vw}
+  .collage-loop-group{gap:42px;padding-bottom:42px}
+  .collage video{width:94vw;aspect-ratio:1.85}
+  .collage .c1,.collage .c2,.collage .c3,.collage .c4{margin-left:0}
   .spar{grid-template-columns:1fr;padding:50px 18px 60px}
   .spar-title{font-size:25vw}
   .spar-card.c,.spar-card.d{aspect-ratio:10/14}
@@ -302,11 +304,21 @@ p{margin:0}
   </section>
 
   <section class="collage" aria-label="삼양식품 웹사이트 리뉴얼 화면">
-    <div class="bg-word" aria-hidden="true"><span>PORTFOL</span><span>IOPORTFO</span><span>LIOPORTF</span><span>OLIOPORT</span><span>FOLIOPOR</span><span>TFOLIOPO</span><span>RTFOLIOP</span><span>ORTFOLIO</span></div>
-    <video class="c1" src="pt/portfolio_4.mp4" autoplay muted loop playsinline aria-label="삼양식품 메인 화면"></video>
-    <video class="c2" src="pt/portfolio_5.mp4" autoplay muted loop playsinline aria-label="삼양식품 지속가능경영 화면"></video>
-    <video class="c3" src="pt/portfolio_6.mp4" autoplay muted loop playsinline aria-label="삼양식품 삼양1963 화면"></video>
-    <video class="c4" src="pt/portfolio_7.mp4" autoplay muted loop playsinline aria-label="삼양식품 제품 화면"></video>
+    <div class="bg-word" aria-hidden="true"><span>PORTFOLIO</span><span>PORTFOLIO</span><span>PORTFOLIO</span><span>PORTFOLIO</span><span>PORTFOLIO</span><span>PORTFOLIO</span></div>
+    <div class="collage-track">
+      <div class="collage-loop-group">
+        <video class="c1" src="pt/portfolio_4.mp4" autoplay muted loop playsinline aria-label="삼양식품 메인 화면"></video>
+        <video class="c2" src="pt/portfolio_5.mp4" autoplay muted loop playsinline aria-label="삼양식품 지속가능경영 화면"></video>
+        <video class="c3" src="pt/portfolio_6.mp4" autoplay muted loop playsinline aria-label="삼양식품 삼양1963 화면"></video>
+        <video class="c4" src="pt/portfolio_7.mp4" autoplay muted loop playsinline aria-label="삼양식품 제품 화면"></video>
+      </div>
+      <div class="collage-loop-group" aria-hidden="true">
+        <video class="c1" src="pt/portfolio_4.mp4" autoplay muted loop playsinline tabindex="-1"></video>
+        <video class="c2" src="pt/portfolio_5.mp4" autoplay muted loop playsinline tabindex="-1"></video>
+        <video class="c3" src="pt/portfolio_6.mp4" autoplay muted loop playsinline tabindex="-1"></video>
+        <video class="c4" src="pt/portfolio_7.mp4" autoplay muted loop playsinline tabindex="-1"></video>
+      </div>
+    </div>
   </section>
 
   <section class="spar">
