@@ -49,17 +49,17 @@ p{margin:0}
 .ticker{height:76px;background:var(--purple);color:var(--black);display:flex;align-items:center;justify-content:center;padding:0 24px;font-size:clamp(12px,1.67vw,24px);font-weight:700;white-space:pre;overflow:hidden}
 
 /* ───── ABOUT ───── */
-.about{background:var(--white);color:#000;height:666px;overflow:hidden;position:relative;padding:120px 100px 0;display:grid;grid-template-columns:392px 1px 1fr;column-gap:74px}
-.profile{display:flex;flex-direction:column;gap:23px}
+.about{background:var(--white);color:#000;height:666px;overflow:hidden;position:relative;padding:70px 6vw;box-sizing:border-box;display:grid;grid-template-columns:minmax(260px,340px) 1px minmax(0,730px);justify-content:center;align-items:center;column-gap:74px}
+.profile{display:flex;flex-direction:column;align-items:center;gap:23px}
 .profile-photo{width:249px;height:302px;margin:0 auto;border-radius:9999px;overflow:hidden;background:var(--white)}
 .profile-photo img{width:100%;height:100%;object-fit:cover}
-.profile-id{text-align:left;height:71px;position:relative}
+.profile-id{text-align:center;height:71px;position:relative;width:100%}
 .profile-name{font-size:24px;font-weight:600}
-.profile-role{font-size:18px;font-weight:500;position:absolute;top:41px;left:0}
-.email{display:flex;align-items:center;gap:9px;font-size:18px;font-weight:500}
+.profile-role{font-size:18px;font-weight:500;position:absolute;top:41px;left:0;width:100%;text-align:center}
+.email{display:flex;align-items:center;justify-content:center;gap:9px;font-size:18px;font-weight:500}
 .email img{width:37px;height:37px;object-fit:contain}
-.about-divider{margin:22px 0 0;background:#aaa;width:1.5px;height:381px;justify-self:start}
-.about-content{padding:22px 0 0 48px;display:flex;flex-direction:column;gap:62px}
+.about-divider{margin:0;background:#aaa;width:1.5px;height:381px;justify-self:center}
+.about-content{padding:0;display:flex;flex-direction:column;gap:62px}
 .about-intro{font-size:18px;line-height:1.45;max-width:730px}
 .about-info{display:flex;flex-direction:column;gap:60px}
 .info-block h3{margin:0 0 20px;font-size:24px;font-weight:700;line-height:1.2}
