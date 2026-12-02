@@ -244,6 +244,10 @@ p{margin:0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.collage.is-visible .collage-loop-group:first-child img{animation:none!important}}
 
+/* ───── COLLAGE → SPA-R 그라데이션 전환 ───── */
+.collage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(140px,22vw,320px);background:linear-gradient(to bottom,rgba(22,22,22,0) 0%,rgba(22,22,22,.55) 55%,var(--panel) 100%);z-index:2;pointer-events:none}
+.spar::before{content:"";position:absolute;left:0;right:0;top:0;height:clamp(80px,12vw,180px);background:linear-gradient(to bottom,var(--panel) 0%,rgba(22,22,22,0) 100%);z-index:3;pointer-events:none}
+
 /* ═════════ RESPONSIVE ADDITIONS (추가분) ═════════ */
 .collage-track{animation-play-state:paused}
 .collage.is-visible .collage-track{animation-play-state:running}
