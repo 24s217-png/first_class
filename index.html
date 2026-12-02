@@ -353,9 +353,58 @@ p{margin:0}
 @media(prefers-reduced-motion:reduce){
   .collage-track{animation:none!important;transform:none}
 }
+
+/* ═════════ MOTION & INTERACTION (심심함 해소) ═════════ */
+/* 상단 스크롤 진행바 */
+.progress{position:fixed;top:0;left:0;width:100%;height:3px;background:var(--purple);transform:scaleX(0);transform-origin:0 50%;z-index:70;pointer-events:none}
+
+/* 티커: 흐르는 마키 */
+.ticker{justify-content:flex-start;padding:0;height:76px;text-align:left;white-space:pre;line-height:1.1}
+.ticker-track{display:flex;flex:none;animation:ticker-run 32s linear infinite}
+.ticker-track span{flex:none;padding-right:2.5em;white-space:pre}
+@keyframes ticker-run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:620px){.ticker{height:58px}}
+
+/* 히어로 첫 진입 연출 */
+@keyframes rise{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:translateY(30px) rotate(-5deg) scale(.92)}to{opacity:1;transform:none}}
+.hero-meta{animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards}
+.hero h1{animation:rise 1s cubic-bezier(.2,.7,.2,1) .1s backwards}
+.hero-copy{animation:rise 1s cubic-bezier(.2,.7,.2,1) .35s backwards}
+.hero-plaque{animation:pop .9s cubic-bezier(.2,.8,.2,1) .6s backwards;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.scroll-cue span{display:inline-block;animation:cue 1.6s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+/* 스크롤 등장 (JS가 .js 를 붙였을 때만 적용) */
+.js .reveal{opacity:0;transform:translateY(32px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* 호버 */
+.nav a{position:relative}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;background:var(--purple);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.tool-row{transition:padding-left .3s,color .3s}
+.ct-arrow{display:inline-block;transition:transform .3s}
+.ct-mail{transition:color .3s}
+@media(hover:hover){
+  .nav a:hover::after{transform:scaleX(1)}
+  .hero-plaque:hover{transform:rotate(-3deg) translateY(-6px)}
+  .tool-row:hover{padding-left:14px;color:var(--purple)}
+  .ct-arrow:hover{transform:translate(8px,-8px)}
+  .ct-mail:hover{color:var(--purple)}
+}
+
+/* 모션 최소화 */
+@media(prefers-reduced-motion:reduce){
+  .ticker-track,.scroll-cue span{animation:none}
+  .hero-meta,.hero h1,.hero-copy,.hero-plaque{animation:none}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .progress{display:none}
+}
 </style>
 </head>
 <body>
+
+<div class="progress" aria-hidden="true"></div>
 
 <header class="site-header">
   <a class="logo" href="#top">HYEOUNJIN.</a>
@@ -379,7 +428,14 @@ p{margin:0}
     <div class="hero-foot"><span>그래픽 · 웹 · 퍼블리싱</span><span>GRAPHIC &amp; WEB DESIGNER</span></div>
   </section>
 
-  <div class="ticker">GRAPHIC DESIGN   /   WEB DESIGN   /   PUBLISHING   /   AI-ASSISTED WORKFLOW</div>
+  <div class="ticker" aria-label="GRAPHIC DESIGN / WEB DESIGN / PUBLISHING / AI-ASSISTED WORKFLOW">
+    <div class="ticker-track" aria-hidden="true">
+      <span>GRAPHIC DESIGN   /   WEB DESIGN   /   PUBLISHING   /   AI-ASSISTED WORKFLOW   /</span>
+      <span>GRAPHIC DESIGN   /   WEB DESIGN   /   PUBLISHING   /   AI-ASSISTED WORKFLOW   /</span>
+      <span>GRAPHIC DESIGN   /   WEB DESIGN   /   PUBLISHING   /   AI-ASSISTED WORKFLOW   /</span>
+      <span>GRAPHIC DESIGN   /   WEB DESIGN   /   PUBLISHING   /   AI-ASSISTED WORKFLOW   /</span>
+    </div>
+  </div>
 
   <section class="about" id="about">
     <div class="profile">
@@ -503,6 +559,31 @@ if(collageSection){
     collageSection.classList.add('is-visible');
   }
 }
+
+/* 스크롤 진행바 */
+const progressBar=document.querySelector('.progress');
+function updateProgress(){
+  const max=document.documentElement.scrollHeight-window.innerHeight;
+  progressBar.style.transform='scaleX('+(max>0?Math.min(window.scrollY/max,1):0)+')';
+}
+window.addEventListener('scroll',updateProgress,{passive:true});
+window.addEventListener('resize',updateProgress);
+updateProgress();
+
+/* 스크롤 등장 */
+(function(){
+  const targets=document.querySelectorAll('.profile,.about-content,.project-text,.spar-banner .inner,.tk-title,.tk-sub,.tool-row,.toolkit-visual,.contact h2,.ct-copy,.ct-mail');
+  if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  document.documentElement.classList.add('js');
+  targets.forEach((el,i)=>{
+    el.classList.add('reveal');
+    if(el.classList.contains('tool-row')){el.style.setProperty('--d',(Array.prototype.indexOf.call(el.parentNode.children,el)*0.1)+'s');}
+  });
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:0.15});
+  targets.forEach(el=>io.observe(el));
+})();
 </script>
 </body>
 </html>
